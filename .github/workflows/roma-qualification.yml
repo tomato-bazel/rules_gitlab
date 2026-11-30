@@ -1,15 +1,15 @@
 name: Roma qualification
 
 on:
-  pull_request:
-    branches: [main]
-    types: [ready_for_review, synchronize]
+  push:
+    branches: [ci/roma-qualification]
+    paths: [.github/roma-qualification/activate]
 
 permissions:
   contents: read
 
 concurrency:
-  group: roma-qualification-${{ github.event.pull_request.number }}
+  group: roma-qualification-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -27,19 +27,18 @@ jobs:
   roma:
     name: Roma
     if: >-
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.head.ref == 'ci/roma-qualification' &&
-      github.event.pull_request.draft == false
+      github.ref == 'refs/heads/ci/roma-qualification' && !github.event.deleted
     runs-on: boston-linux-x64-roma-ci
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        id: source
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Mint Roma release-read token
         id: roma_read
-        uses: actions/create-github-app-token@v2
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
         with:
           app-id: ${{ secrets.FASTVERK_APP_ID }}
           private-key: ${{ secrets.FASTVERK_APP_PRIVATE_KEY }}
@@ -81,6 +80,7 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           QUALIFICATION: ${{ steps.qualification.outcome }}
+          SOURCE_CHECKOUT: ${{ steps.source.outcome }}
         shell: bash
         run: |
           set -euo pipefail
@@ -92,7 +92,7 @@ jobs:
           : > "$evidence/missing.txt"
           while IFS= read -r path; do
             [[ -n "$path" ]] || continue
-            if [[ -f "roma-out/bin/$path" ]]; then
+            if [[ "$SOURCE_CHECKOUT" == success && -f "roma-out/bin/$path" ]]; then
               (cd roma-out/bin && sha256sum -- "$path") >> "$evidence/artifacts.sha256"
             else
               printf '%s\n' "$path" >> "$evidence/missing.txt"
@@ -128,18 +128,19 @@ jobs:
   bazel:
     name: Bazel
     if: >-
-      !cancelled() && github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.head.ref == 'ci/roma-qualification' &&
-      github.event.pull_request.draft == false
+      !cancelled() && github.ref == 'refs/heads/ci/roma-qualification' && !github.event.deleted
     needs: roma
+    env:
+      USE_BAZEL_VERSION: 9.1.0
     runs-on: boston-linux-x64-roma-ci
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        id: source
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: bazel-contrib/setup-bazel@0.10.0
+      - uses: bazel-contrib/setup-bazel@bbf8fe8b219f642c7f8bc673215f28eb1d9dec51
       - name: Build with Bazel
         id: build
         shell: bash
@@ -147,21 +148,24 @@ jobs:
           set -euo pipefail
           scratch=$(mktemp -d "$RUNNER_TEMP/qualification-bazel.XXXXXX")
           printf 'BAZEL_OUTPUT_ROOT=%s\n' "$scratch" >> "$GITHUB_ENV"
-          bazel --output_user_root="$scratch" build \
+          bazel --nosystem_rc --nohome_rc --output_user_root="$scratch" build \
             --registry="$TOMATO_REGISTRY" --registry="$BAZEL_REGISTRY" \
+            --remote_cache= --remote_executor= \
             //...
       - name: Test with Bazel
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' && env.BAZEL_OUTPUT_ROOT != '' }}
         id: qualification
         shell: bash
         run: |
-          bazel --output_user_root="$BAZEL_OUTPUT_ROOT" test \
+          bazel --nosystem_rc --nohome_rc --output_user_root="$BAZEL_OUTPUT_ROOT" test \
             --registry="$TOMATO_REGISTRY" --registry="$BAZEL_REGISTRY" \
+            --remote_cache= --remote_executor= \
             --test_output=errors //...
       - name: Record artifact hashes and missing paths
         if: ${{ !cancelled() }}
         env:
           QUALIFICATION: ${{ steps.qualification.outcome }}
+          SOURCE_CHECKOUT: ${{ steps.source.outcome }}
         shell: bash
         run: |
           set -euo pipefail
@@ -173,7 +177,7 @@ jobs:
           : > "$evidence/missing.txt"
           while IFS= read -r path; do
             [[ -n "$path" ]] || continue
-            if [[ -f "bazel-bin/$path" ]]; then
+            if [[ "$SOURCE_CHECKOUT" == success && -f "bazel-bin/$path" ]]; then
               (cd bazel-bin && sha256sum -- "$path") >> "$evidence/artifacts.sha256"
             else
               printf '%s\n' "$path" >> "$evidence/missing.txt"
