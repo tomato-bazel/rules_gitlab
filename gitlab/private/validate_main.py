@@ -115,9 +115,8 @@ def main(argv: list[str]) -> int:
     except SystemExit as e:
         rc = int(e.code) if e.code is not None else 0
     if rc == 0:
-        args.stamp.write_text(
-            f"gitlab_ci_validate: OK\nschema={args.schema}\nsrc={args.src}\n",
-        )
+        # The action inputs identify what was validated. Keep execution paths out of the stamp.
+        args.stamp.write_bytes(b"gitlab_ci_validate: OK\n")
     return rc
 
 
