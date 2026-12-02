@@ -249,6 +249,34 @@ def gitlab_job(
     Returns a plain dict (Starlark structs aren't `json.encode`-able), so
     pass the result as a value in `gitlab_ci(jobs = {...})`. Any key not
     modeled here can be supplied via `extra` (a raw dict, merged last).
+
+    Args:
+        stage: Pipeline stage for the job.
+        script: Commands that perform the job.
+        image: Container image for execution.
+        services: Service containers available during execution.
+        before_script: Commands run before the script.
+        after_script: Commands run after the script.
+        rules: Conditions that control job inclusion and attributes.
+        needs: Jobs that must finish before this job can start.
+        artifacts: Files and reports to retain after execution.
+        variables: Job-level CI variables.
+        cache: Files and directories to cache between jobs.
+        tags: Runner selection tags.
+        environment: Deployment environment configuration.
+        when: Condition under which the job runs.
+        allow_failure: Whether the pipeline can proceed after job failure.
+        interruptible: Whether auto-cancellation can interrupt the job.
+        timeout: Maximum job duration.
+        retry: Retry count or policy.
+        parallel: Parallel execution count or matrix.
+        coverage: Pattern for extracting coverage from job output.
+        extends: Job templates to inherit.
+        dependencies: Jobs whose artifacts this job downloads.
+        extra: Additional job keys and overrides applied after modeled keys.
+
+    Returns:
+        A plain dictionary of job keys with unset modeled values omitted.
     """
     modeled = {
         "extends": extends,
@@ -274,6 +302,7 @@ def gitlab_job(
         "parallel": parallel,
         "coverage": coverage,
     }
+
     # Drop unset fields; the emitter applies the canonical key order, so the
     # dict order here doesn't matter (json.encode sorts it regardless).
     job = {k: v for k, v in modeled.items() if v != None}

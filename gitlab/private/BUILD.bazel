@@ -18,6 +18,7 @@ py_binary(
     # skips the cp312 .so → `ModuleNotFoundError: No module named 'rpds.rpds'`. Pinning makes
     # validate work in any consumer regardless of their default python.
     python_version = "3.12",
+    visibility = ["//visibility:public"],
     deps = [
         requirement("check-jsonschema"),
         # Direct dep on ruamel.yaml so the wrapper can register a
@@ -26,7 +27,6 @@ py_binary(
         # YAML loader rejects them).
         requirement("ruamel.yaml"),
     ],
-    visibility = ["//visibility:public"],
 )
 
 # YAML emitter invoked by the `gitlab_ci` generation rule. Takes the
@@ -40,8 +40,8 @@ py_binary(
     # Same 3.12 pin as validate — match the tooling pip lock + keep both tools on one
     # interpreter regardless of the consumer's default python.
     python_version = "3.12",
+    visibility = ["//visibility:public"],
     deps = [
         requirement("ruamel.yaml"),
     ],
-    visibility = ["//visibility:public"],
 )
