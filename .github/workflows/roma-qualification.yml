@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: roma-qualification-${{ github.ref }}
+  group: roma-qualification-alpha5-${{ github.ref }}
   cancel-in-progress: true
 
 env:
