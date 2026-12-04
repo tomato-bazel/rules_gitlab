@@ -134,34 +134,39 @@ Returns a plain dict (Starlark structs aren't `json.encode`-able), so
 pass the result as a value in `gitlab_ci(jobs = {...})`. Any key not
 modeled here can be supplied via `extra` (a raw dict, merged last).
 
+
 **PARAMETERS**
 
 
 | Name  | Description | Default Value |
 | :------------- | :------------- | :------------- |
-| <a id="gitlab_job-stage"></a>stage |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-script"></a>script |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-image"></a>image |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-services"></a>services |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-before_script"></a>before_script |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-after_script"></a>after_script |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-rules"></a>rules |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-needs"></a>needs |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-artifacts"></a>artifacts |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-variables"></a>variables |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-cache"></a>cache |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-tags"></a>tags |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-environment"></a>environment |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-when"></a>when |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-allow_failure"></a>allow_failure |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-interruptible"></a>interruptible |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-timeout"></a>timeout |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-retry"></a>retry |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-parallel"></a>parallel |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-coverage"></a>coverage |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-extends"></a>extends |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-dependencies"></a>dependencies |  <p align="center"> - </p>   |  `None` |
-| <a id="gitlab_job-extra"></a>extra |  <p align="center"> - </p>   |  `{}` |
+| <a id="gitlab_job-stage"></a>stage |  Pipeline stage for the job.   |  `None` |
+| <a id="gitlab_job-script"></a>script |  Commands that perform the job.   |  `None` |
+| <a id="gitlab_job-image"></a>image |  Container image for execution.   |  `None` |
+| <a id="gitlab_job-services"></a>services |  Service containers available during execution.   |  `None` |
+| <a id="gitlab_job-before_script"></a>before_script |  Commands run before the script.   |  `None` |
+| <a id="gitlab_job-after_script"></a>after_script |  Commands run after the script.   |  `None` |
+| <a id="gitlab_job-rules"></a>rules |  Conditions that control job inclusion and attributes.   |  `None` |
+| <a id="gitlab_job-needs"></a>needs |  Jobs that must finish before this job can start.   |  `None` |
+| <a id="gitlab_job-artifacts"></a>artifacts |  Files and reports to retain after execution.   |  `None` |
+| <a id="gitlab_job-variables"></a>variables |  Job-level CI variables.   |  `None` |
+| <a id="gitlab_job-cache"></a>cache |  Files and directories to cache between jobs.   |  `None` |
+| <a id="gitlab_job-tags"></a>tags |  Runner selection tags.   |  `None` |
+| <a id="gitlab_job-environment"></a>environment |  Deployment environment configuration.   |  `None` |
+| <a id="gitlab_job-when"></a>when |  Condition under which the job runs.   |  `None` |
+| <a id="gitlab_job-allow_failure"></a>allow_failure |  Whether the pipeline can proceed after job failure.   |  `None` |
+| <a id="gitlab_job-interruptible"></a>interruptible |  Whether auto-cancellation can interrupt the job.   |  `None` |
+| <a id="gitlab_job-timeout"></a>timeout |  Maximum job duration.   |  `None` |
+| <a id="gitlab_job-retry"></a>retry |  Retry count or policy.   |  `None` |
+| <a id="gitlab_job-parallel"></a>parallel |  Parallel execution count or matrix.   |  `None` |
+| <a id="gitlab_job-coverage"></a>coverage |  Pattern for extracting coverage from job output.   |  `None` |
+| <a id="gitlab_job-extends"></a>extends |  Job templates to inherit.   |  `None` |
+| <a id="gitlab_job-dependencies"></a>dependencies |  Jobs whose artifacts this job downloads.   |  `None` |
+| <a id="gitlab_job-extra"></a>extra |  Additional job keys and overrides applied after modeled keys.   |  `{}` |
+
+**RETURNS**
+
+A plain dictionary of job keys with unset modeled values omitted.
 
 
 <a id="gitlab_pages_job"></a>

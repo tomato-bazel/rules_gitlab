@@ -38,10 +38,14 @@ python = use_extension(
     "@rules_python//python/extensions:python.bzl",
     "python",
 )
-python.toolchain(python_version = "3.12", is_default = False)
+python.toolchain(
+    is_default = False,
+    python_version = "3.12",
+)
 
 uv = use_extension("@rules_uv//uv:extensions.bzl", "uv")
 use_repo(uv, "uv", "uv_source")
+
 register_toolchains("@rules_uv//uv:uv_toolchain_def")
 
 # The tooling lock (//tooling:uv.lock) pins its wheels from PUBLIC pypi

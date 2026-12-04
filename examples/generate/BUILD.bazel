@@ -9,22 +9,20 @@ package(default_visibility = ["//visibility:public"])
 # golden; `bazel test //examples/generate:...` checks it's current + valid.
 gitlab_ci(
     name = "pipeline",
-    stages = ["build", "test", "pages"],
-    variables = {"GREETING": "hello"},
     jobs = {
         # Hidden template job + a `!reference` to it (round-trip test).
         ".setup": gitlab_job(
             before_script = ["echo setting up"],
         ),
         "build": gitlab_job(
-            stage = "build",
             before_script = gitlab_reference(".setup", "before_script"),
             script = ['echo "$GREETING from build"'],
+            stage = "build",
         ),
         "test": gitlab_job(
-            stage = "test",
-            script = ['echo "$GREETING from test"'],
             coverage = "/^TOTAL\\s+\\d+/",
+            script = ['echo "$GREETING from test"'],
+            stage = "test",
         ),
         # The generic static-site → GitLab Pages job.
         "pages": gitlab_pages_job(
@@ -32,6 +30,12 @@ gitlab_ci(
             site_artifact = "bazel-bin/docs/site.tar.gz",
         ),
     },
+    stages = [
+        "build",
+        "test",
+        "pages",
+    ],
+    variables = {"GREETING": "hello"},
     write_to = "golden/.gitlab-ci.yml",
 )
 
