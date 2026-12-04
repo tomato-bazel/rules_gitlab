@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: roma-qualification-alpha5-${{ github.ref }}
+  group: roma-qualification-alpha5-bounded-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -85,7 +85,7 @@ jobs:
           registries: |
             ${{ env.TOMATO_REGISTRY }}
             ${{ env.BAZEL_REGISTRY }}
-          build-args: "//..."
+          build-args: "//... --jobs 4"
           test-args: "//..."
       - name: Record artifact hashes and missing paths
         if: ${{ !cancelled() }}
