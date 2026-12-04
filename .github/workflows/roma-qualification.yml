@@ -85,7 +85,9 @@ jobs:
           registries: |
             ${{ env.TOMATO_REGISTRY }}
             ${{ env.BAZEL_REGISTRY }}
-          build-args: "//... --jobs 4"
+          build-args: |
+            //...
+            --jobs=4
           test-args: "//..."
       - name: Record artifact hashes and missing paths
         if: ${{ !cancelled() }}
