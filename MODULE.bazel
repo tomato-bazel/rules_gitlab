@@ -54,7 +54,7 @@ register_toolchains("@rules_uv//uv:uv_toolchain_def")
 # mirror/proxy or air-gapped index) rewrites the download URLs GLOBALLY via
 # bazel's `--experimental_downloader_config` (+ a `.netrc` for auth) in its
 # system bazelrc; the pinned hashes still match, so it's transparent. No
-# private/savvi registry is baked into this shared rule.
+# private registry is baked into this shared rule.
 pip = use_extension("@rules_uv//pip:extensions.bzl", "pip")
 pip.parse(
     hub_name = "rules_gitlab_tooling",

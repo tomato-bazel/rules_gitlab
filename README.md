@@ -101,9 +101,9 @@ tooling/
 
 ## Provenance
 
-Lifted from `savvi/gitlab/` (the SAVVI Bazel aggregator) where
-the rules were first prototyped against `selectsmart-engine`'s
-real `.gitlab-ci.yml`. Same layout; only the namespace differs.
+Lifted from a downstream Bazel aggregator where the rules were
+first prototyped against a real `.gitlab-ci.yml`. Same layout; only
+the namespace differs.
 
 ## Schema refresh
 
