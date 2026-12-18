@@ -50,7 +50,7 @@ gitlab_ci_lint(<a href="#gitlab_ci_lint-name">name</a>, <a href="#gitlab_ci_lint
 | :------------- | :------------- | :------------- | :------------- | :------------- |
 | <a id="gitlab_ci_lint-name"></a>name |  A unique name for this target.   | <a href="https://bazel.build/concepts/labels#target-names">Name</a> | required |  |
 | <a id="gitlab_ci_lint-src"></a>src |  Label of the `.gitlab-ci.yml` (or fragment) to lint.   | <a href="https://bazel.build/concepts/labels">Label</a> | required |  |
-| <a id="gitlab_ci_lint-host"></a>host |  GitLab host (e.g. `gitlab.savvifi.com`). Used to anchor `glab`'s API target when the runfiles cwd doesn't have a gitlab remote. Ignored if `repo` is set (which carries host).   | String | optional |  `""`  |
+| <a id="gitlab_ci_lint-host"></a>host |  GitLab host (e.g. `gitlab.example.com`). Used to anchor `glab`'s API target when the runfiles cwd doesn't have a gitlab remote. Ignored if `repo` is set (which carries host).   | String | optional |  `""`  |
 | <a id="gitlab_ci_lint-repo"></a>repo |  `OWNER/REPO` or full URL passed as `glab -R`. Strongly recommended — lets `glab` pick the right GitLab instance + project context without inspecting the sandbox's git state.   | String | optional |  `""`  |
 
 

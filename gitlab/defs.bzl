@@ -164,7 +164,7 @@ gitlab_ci_lint = rule(
             doc = "Label of the `.gitlab-ci.yml` (or fragment) to lint.",
         ),
         "host": attr.string(
-            doc = "GitLab host (e.g. `gitlab.savvifi.com`). " +
+            doc = "GitLab host (e.g. `gitlab.example.com`). " +
                   "Used to anchor `glab`'s API target when the " +
                   "runfiles cwd doesn't have a gitlab remote. " +
                   "Ignored if `repo` is set (which carries host).",
