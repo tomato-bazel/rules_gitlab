@@ -88,9 +88,14 @@ jobs:
             ${{ env.TOMATO_REGISTRY }}
             ${{ env.BAZEL_REGISTRY }}
           build-args: |
+            --define
+            @protobuf//bazel/toolchains:prefer_prebuilt_protoc=true
             //...
             --jobs=4
-          test-args: "//..."
+          test-args: |
+            --define
+            @protobuf//bazel/toolchains:prefer_prebuilt_protoc=true
+            //...
       - name: Record artifact hashes and missing paths
         if: ${{ !cancelled() }}
         env:
