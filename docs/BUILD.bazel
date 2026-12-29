@@ -1,26 +1,28 @@
-load("@aspect_bazel_lib//lib:write_source_files.bzl", "write_source_files")
-load("@bazel_skylib//rules:diff_test.bzl", "diff_test")
-load("@stardoc//stardoc:stardoc.bzl", "stardoc")
+load("@rules_readme//readme:module.bzl", "api_docs", "module_readme")
 
-package(default_visibility = ["//visibility:private"])
-
-# API reference generated from //gitlab:defs.bzl docstrings. The
-# committed defs.md is gated by diff_test; `bazel run //docs:update`
-# refreshes it.
-stardoc(
-    name = "defs_doc",
-    out = "defs.md.generated",
-    input = "//gitlab:defs.bzl",
-    deps = ["//gitlab:defs_bzl"],
-)
-
-diff_test(
-    name = "defs_doc_up_to_date",
-    file1 = "defs.md",
-    file2 = ":defs_doc",
-)
-
-write_source_files(
+# bazel run //docs:update writes these pages from the docstrings.
+api_docs(
     name = "update",
-    files = {"defs.md": ":defs_doc"},
+    docs = {
+        "defs.md": [
+            "//gitlab:defs.bzl",
+            "//gitlab:defs_bzl",
+        ],
+    },
+)
+
+# The README is generated: edit README.md.tmpl, then bazel run //docs:module_readme.write.
+module_readme(
+    name = "module_readme",
+    api = {
+        "defs.md": "`gitlab_ci_lint`, `gitlab_ci_validate`, `gitlab_ci`, `gitlab_job`, `gitlab_pages_job` and more",
+    },
+    setup = """
+# MODULE.bazel
+
+# (rules_gitlab auto-registers a PATH-based default `glab` toolchain
+#  for gitlab_ci_lint; override by registering your own if you
+#  want a hermetic glab binary.)
+""",
+    template = "README.md.tmpl",
 )

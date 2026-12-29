@@ -20,7 +20,7 @@ env:
     examples/generate/pipeline.spec.json
     examples/generate/pipeline_validate.ok
     examples/smoke/valid_smoke.ok
-  TOMATO_REGISTRY: https://registry.fastverk.com
+  TOMATO_REGISTRY: https://registry.tbzl.dev
   BAZEL_REGISTRY: https://bcr.bazel.build
 
 jobs:

@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
 
 permissions:
   contents: read
@@ -21,10 +20,13 @@ env:
     examples/generate/pipeline.spec.json
     examples/generate/pipeline_validate.ok
     examples/smoke/valid_smoke.ok
-  TOMATO_REGISTRY: https://registry.fastverk.com
+  TOMATO_REGISTRY: https://registry.tbzl.dev
   BAZEL_REGISTRY: https://bcr.bazel.build
 
 jobs:
+  rules:
+    uses: tomato-bazel/setup-tbzl/.github/workflows/rules-ci.yml@v1
+
   roma:
     name: Roma
     if: >-
@@ -148,33 +150,14 @@ jobs:
             cat "$EVIDENCE_DIR/missing.txt"
             exit 1
           fi
-  test:
-    name: bazel test //...
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest", "macos-latest"]' || '["macos-latest"]') }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: bazel-contrib/setup-bazel@0.10.0
-        with:
-          bazelisk-cache: true
-          disk-cache: ${{ github.workflow }}-${{ matrix.os }}
-          repository-cache: true
-      - run: >-
-          bazel test //... --test_output=errors
-          --registry=https://registry.fastverk.com
-          --registry=https://bcr.bazel.build
 
-  buildifier:
-    name: buildifier lint
+  gate:
+    name: rules gate
+    if: always()
+    needs: [rules, roma]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: install buildifier
-        run: |
-          curl -fsSL -o /usr/local/bin/buildifier \
-            https://github.com/bazelbuild/buildtools/releases/download/v7.3.1/buildifier-linux-amd64
-          chmod +x /usr/local/bin/buildifier
-      - run: buildifier --lint=warn --mode=check -r .
+      - uses: tomato-bazel/setup-tbzl/gate@v1
+        with:
+          needs: ${{ toJSON(needs) }}
+          may-skip: roma
