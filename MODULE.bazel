@@ -72,4 +72,4 @@ use_repo(gitlab_schemas, "gitlab_ci_schema")
 # http_file) without touching the user-facing rules.
 register_toolchains("//gitlab/glab:default_glab_toolchain")
 
-bazel_dep(name = "rules_readme", version = "0.0.5", dev_dependency = True)
+bazel_dep(name = "rules_readme", version = "0.0.6", dev_dependency = True)
