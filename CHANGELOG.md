@@ -4,6 +4,26 @@ All notable changes to rules_gitlab. The format is loosely
 [Keep a Changelog](https://keepachangelog.com/) — version headers
 mirror the published bazel-registry entries.
 
+## 0.3.4 — Python 3.12 for consumers too
+
+- The Python 3.12 toolchain is no longer a dev dependency, so validation also works when rules_gitlab is not the root module.
+
+## 0.3.3 — validation runs on Python 3.12
+
+- The validation tools are pinned to Python 3.12, which their locked wheels are built for.
+
+## 0.3.2 — public package index
+
+- The lock file of the validation tools names the public PyPI. Before, it named a private index, and other users got a 401.
+
+## 0.3.1 — the CI schema is pinned to a release
+
+- The GitLab CI schema comes from tag v18.11.5 instead of `master`, whose checksum changed with every edit.
+
+## 0.3.0 — `gitlab_pages_job`
+
+- New `gitlab_pages_job`: publishes a site built by Bazel to GitLab Pages.
+
 ## 0.2.0 — `gitlab_ci` generation rule
 
 Adds `gitlab_ci` — generate a `.gitlab-ci.yml` from a typed Starlark

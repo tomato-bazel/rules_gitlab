@@ -1,3 +1,4 @@
+<!-- Generated from //docs:README.md.tmpl. Edit that file, then: bazel run //docs:module_readme.write -->
 # rules_gitlab
 
 Bazel rules for working with GitLab CI configuration.
@@ -37,9 +38,19 @@ generated file. Unmodeled keys go through `gitlab_job(extra={...})` or
 
 ## Quick start
 
-```python
+Add the registry to `.bazelrc`. Bazel asks registries in order, so keep it first:
+
+```
+common --registry=https://registry.tbzl.dev/
+common --registry=https://bcr.bazel.build/
+```
+
+Then in `MODULE.bazel`:
+
+```starlark
+bazel_dep(name = "rules_gitlab", version = "0.3.4")
+
 # MODULE.bazel
-bazel_dep(name = "rules_gitlab", version = "0.1.0")
 
 # (rules_gitlab auto-registers a PATH-based default `glab` toolchain
 #  for gitlab_ci_lint; override by registering your own if you
@@ -115,3 +126,7 @@ curl -fL "https://gitlab.com/gitlab-org/gitlab-foss/-/raw/master/app/assets/java
 shasum -a 256 /tmp/ci.json
 # paste the digest into _CI_SCHEMA_SHA256
 ```
+
+## API reference
+
+- [`defs.md`](docs/defs.md): `gitlab_ci_lint`, `gitlab_ci_validate`, `gitlab_ci`, `gitlab_job`, `gitlab_pages_job` and more
