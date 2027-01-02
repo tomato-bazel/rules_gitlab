@@ -74,7 +74,7 @@ jobs:
           printf 'home=%s\npath=%s\n' "$scratch/home" "$isolated_path" >> "$GITHUB_OUTPUT"
       - name: Build and test with published Roma
         id: qualification
-        uses: tomato-bazel/setup-tbzl/roma@b18a4cdd536bc8ca3cc1c092bbded964a656c8a0
+        uses: tomato-bazel/setup-tbzl/roma@v1
         env:
           HOME: ${{ steps.environment.outputs.home }}
           PATH: ${{ steps.environment.outputs.path }}
