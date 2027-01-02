@@ -74,16 +74,13 @@ jobs:
           printf 'home=%s\npath=%s\n' "$scratch/home" "$isolated_path" >> "$GITHUB_OUTPUT"
       - name: Build and test with published Roma
         id: qualification
-        uses: tomato-bazel/setup-tbzl/roma@9e16d6285879417390795af7465075a96d4dc7a7
+        uses: tomato-bazel/setup-tbzl/roma@b18a4cdd536bc8ca3cc1c092bbded964a656c8a0
         env:
           HOME: ${{ steps.environment.outputs.home }}
           PATH: ${{ steps.environment.outputs.path }}
           CC: /usr/bin/gcc
           ROMA_REPOSITORY_INPUT_ROOTS: /usr/bin:/usr/lib:/usr/include:/usr/local/include
         with:
-          version: v0.1.0-alpha.7
-          source: 94bbcd512ff44496bc475255e0ab1501945fd6eb
-          sha256: b6d0d46f04c8c75f6943799eaaa7666ea075e3424880a980a560baf5828f066a
           release-token: ${{ steps.roma_read.outputs.token }}
           resolve-native-modules: 'true'
           registries: |
